@@ -1,28 +1,45 @@
+"use client";
+
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import Title from "@/components/Title";
 import { ArrowClockwiseIcon, CalculatorIcon } from "@phosphor-icons/react/dist/ssr";
+import { useState } from "react";
+// import { CircularProgressbar } from 'react-circular-progressbar';
+// import 'react-circular-progressbar/dist/styles.css';
+
 
 export default function Home() {
+  const [weight, setWeight] = useState(null);
+  const [height, setHeight] = useState(null);
+
+  const [imc, setImc] = useState(0);
+
+  function calculateImc() {
+    const result = (weight / ((height/100) * (height/100))).toFixed(1);
+    setImc(result);
+  }
+
+  function reset(){
+    setImc(0);
+    setHeight(null);
+    setWeight(null);
+  }
+
+  console.log(imc);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#1C181C] text-white">
+    <div className="flex min-h-screen items-center justify-center bg-[#1C181C] text-white"> 
       {/* Card */}
-      
       <Card>
         {/* Esquerda */}
         <section className="flex flex-col items-center p-10 w-1/2">
           {/* Titulo */}
-          <div className="text-center mb-8">
+          <div className="text-center mb-8"  >
             <Title size="3xl" color="text-white" row={true}>
-              Calculadora{" "}
-              <Title size="3xl" color="text-[#D4944C]">
-                IMC
-              </Title>
+              Calculadora <Title size="3xl" color="text-[#D4944C]"> IMC</Title>
             </Title>
-
-            <p className="text-sm text-gray-500 mt-1">
-              Índice de Massa Corporal
-            </p>
+            <p className="text-sm text-gray-500 mt-1">Índice de Massa Corporal</p>
           </div>
 
           {/* Circulo IMC */}
@@ -50,7 +67,7 @@ export default function Home() {
               />
             </svg>
             <div className="absolute flex flex-col items-center">
-              <span className="text-2xl font-bold text-gray-400">—</span>
+              <span className="text-2xl font-bold text-gray-400">{imc}</span>
               <span className="text-sm text-gray-500 mt-1">IMC</span>
             </div>
           </div>
@@ -97,17 +114,15 @@ export default function Home() {
         {/* Direita */}
         <section className="flex flex-col justify-center p-10 w-1/2">
           <h2 className="text-xl font-bold mb-1">Seus dados</h2>
-          <p className="text-sm text-gray-500 mb-8">
-            Informe peso e altura para calcular
-          </p>
+          <p className="text-sm text-gray-500 mb-8">Informe peso e altura para calcular</p>
 
           {/* Peso */}
           <div className="mb-6">
-            <label className="text-sm font-semibold mb-2 block">
-              Peso (kg)
-            </label>
+            <label className="text-sm font-semibold mb-2 block">Peso (kg)</label>
             <input
+              onChange={(ev) => setWeight(ev.target.value)}
               type="text"
+              value={weight}
               placeholder="Ex: 70"
               className="w-full bg-[#2A2A32] border border-gray-600 rounded-full px-5 py-3 text-sm text-gray-300 placeholder-gray-500 outline-none focus:border-[#D4944C] transition"
             />
@@ -115,30 +130,32 @@ export default function Home() {
 
           {/* Altura */}
           <div className="mb-8">
-            <label className="text-sm font-semibold mb-2 block">
-              Altura (cm)
-            </label>
+            <label className="text-sm font-semibold mb-2 block">Altura (cm)</label>
             <input
+              onChange={(ev) => setHeight(ev.target.value)}
               type="text"
+              value={height}
               placeholder="Ex: 175"
               className="w-full bg-[#2A2A32] border border-gray-600 rounded-full px-5 py-3 text-sm text-gray-300 placeholder-gray-500 outline-none focus:border-[#D4944C] transition"
             />
           </div>
 
-          {/* Botoes */}
+          {/* Botões */}
           <div className="flex items-center gap-3">
-            <Button>
-              <CalculatorIcon size={24} color="#fcfcfc" />
+            <Button onClick={() => calculateImc()}>
+              <CalculatorIcon size={24} color="#fcfcfc"/>
               Calcular
             </Button>
 
-            <Button>
-              <ArrowClockwiseIcon size={24} color="#fcfcfc" />
+            <Button onClick={() => reset()} >
+              <ArrowClockwiseIcon size={24} color="#fcfcfc"  />
             </Button>
-
+              
+            
           </div>
         </section>
       </Card>
     </div>
   );
 }
+	
